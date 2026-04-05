@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVERAGE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 class="logo">LEVERAGE</h1>
+
+<div class="form-box">
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <input type="tel" id="phone" placeholder="Enter phone number"><br>
+    
+    <button onclick="saveUser()">Save Me</button>
+</div>
+
+<script>
+function saveUser(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("phone", phone);
+
+    window.location.href = "services.html";
+}
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Select Service</h2>
+
+<div class="btn-container">
+    <button onclick="go('site-visit.html')">Site Visit</button>
+    <button onclick="go('floor-marking.html')">Floor Marking</button>
+    <button onclick="go('project-plan.html')">Project Plan</button>
+    <button onclick="go('consultation.html')">Consultation</button>
+</div>
+
+<script>
+function go(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Site Visit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🚴 Site Visit</h2>
+
+<p>Tracking Location...</p>
+
+<input type="text" placeholder="Enter Location">
+<input type="date">
+
+<h3 id="price">Calculating price...</h3>
+
+<textarea placeholder="Special comments"></textarea>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos){
+    let lat = pos.coords.latitude;
+
+    let price = "LKR 10000";
+
+    if(lat > 6.8 && lat < 7.2){
+        price = "Colombo District: LKR 2000";
+    }
+
+    document.getElementById("price").innerText = price;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Project Plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>📊 Project Plan</h2>
+
+<p>Gantt Chart Loading...</p>
+
+<input type="file"> Upload Site Plan<br>
+<input type="file"> Upload BOQ<br><br>
+
+Start Date: <input type="date"><br>
+End Date: <input type="date"><br>
+
+<textarea placeholder="Special comments"></textarea>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>📊 Project Plan</h2>
+
+<p>Gantt Chart Loading...</p>
+
+<input type="file"> Upload Site Plan<br>
+<input type="file"> Upload BOQ<br><br>
+
+Start Date: <input type="date"><br>
+End Date: <input type="date"><br>
+
+<textarea placeholder="Special comments"></textarea>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Floor Marking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🟨 Floor Marking</h2>
+
+<p>Masking tape animation...</p>
+
+<input type="file"> Upload Floor Plan<br>
+<input type="file"> Upload CAD File<br>
+
+<input type="number" placeholder="Total SQFT"><br>
+
+Start Date: <input type="date"><br>
+End Date: <input type="date"><br>
+
+<textarea placeholder="Special comments"></textarea>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Consultation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Consultation</h2>
+
+<p><b>Your Name:</b> <span id="name"></span></p>
+
+Date: <input type="date"><br><br>
+
+<label><input type="checkbox"> At Site</label><br>
+<label><input type="checkbox"> At Office</label><br>
+<label><input type="checkbox"> Virtual</label><br>
+<label><input type="checkbox"> Other</label><br>
+
+<input type="text" placeholder="Google Maps Link"><br>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("name");
+</script>
+
+</body>
+</html>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+input, button, textarea {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+    max-width: 300px;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-container button {
+    display: block;
+    margin: 15px auto;
+}
+</body>
+</html>
